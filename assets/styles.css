@@ -56,11 +56,12 @@ header {
   color: var(--color-text-inverse);
 }
 
-.masthead span {
+.masthead address {
   padding-left: 1rem;
   text-align: right;
   font-size: 0.95rem;
   line-height: 1.25;
+  font-style: normal;
 }
 
 nav {
@@ -357,7 +358,7 @@ footer img {
     justify-content: center;
   }
 
-  .masthead span {
+  .masthead address {
     display: none;
   }
 
