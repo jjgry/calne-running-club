@@ -1,19 +1,21 @@
 :root {
   color-scheme: light;
-  --color-page-background: #fff;
+  --color-page-background: #ffffff;
   --color-text: #28243a;
-  --color-text-inverse: #fff;
-  --color-brand: rgb(78, 28, 151);
-  --color-brand-strong: rgb(49, 17, 92);
-  --color-status-success: #2e7d32;
-  --color-status-disabled: #777;
+  --color-text-inverse: #ffffff;
+  --color-brand: #4e1c97;
+  --color-brand-strong: #31115c;
+  --color-status-disabled: #777777;
   --color-surface-muted: #f7f5fa;
   --color-border-table: #d8d2e2;
   --color-border-subtle: #e4e1eb;
 }
+
+/* Site-wide foundation: defaults shared by every page. */
 * {
   box-sizing: border-box;
 }
+
 body {
   margin: 0;
   font:
@@ -22,16 +24,27 @@ body {
   color: var(--color-text);
   background: var(--color-page-background);
 }
+
 a {
   color: var(--color-brand);
 }
+
 p {
   margin: 0 0 0.5rem;
 }
-header {
+
+header,
+main,
+footer {
   max-width: 800px;
-  margin: 1rem auto 0;
+  margin-inline: auto;
 }
+
+/* Shared site shell: masthead and navigation appear on every page. */
+header {
+  margin-top: 1rem;
+}
+
 .masthead {
   min-height: 85px;
   padding: 0.75rem 2rem;
@@ -42,15 +55,18 @@ header {
   background: var(--color-brand);
   color: var(--color-text-inverse);
 }
+
 .masthead span {
   padding-left: 1rem;
   text-align: right;
   font-size: 0.95rem;
   line-height: 1.25;
 }
+
 nav {
   border-bottom: 3px solid var(--color-brand);
 }
+
 .brand {
   display: block;
   line-height: 0;
@@ -58,9 +74,11 @@ nav {
   color: var(--color-text-inverse);
   font-size: 1.8rem;
 }
+
 .brand-narrow {
   display: none;
 }
+
 .brand img {
   display: block;
   width: 112px;
@@ -68,6 +86,7 @@ nav {
   object-fit: contain;
   max-width: 100%;
 }
+
 nav ul {
   list-style: none;
   display: flex;
@@ -76,18 +95,21 @@ nav ul {
   margin: 0;
   padding: 0;
 }
+
+nav li {
+  position: relative;
+}
+
 nav li a {
   display: block;
-  padding: 0.65rem 0.65rem;
+  padding: 0.65rem;
   color: var(--color-text);
   text-decoration: none;
   font-size: 0.9rem;
   font-weight: 800;
   text-transform: uppercase;
 }
-nav li {
-  position: relative;
-}
+
 nav li + li::before {
   position: absolute;
   top: 25%;
@@ -97,81 +119,107 @@ nav li + li::before {
   background: var(--color-brand-strong);
   content: "";
 }
+
 nav li a[aria-current="page"] {
   color: var(--color-brand);
 }
+
+/* Action buttons and fixture status labels. */
+.button,
+.coming-soon {
+  display: inline-block;
+  color: var(--color-text-inverse);
+  text-decoration: none;
+}
+
+/* Shared interior-page layout and typography: all pages except the homepage. */
 main {
-  max-width: 800px;
-  margin: auto;
   padding: 1rem 0 2rem;
 }
+
+.page-content {
+  padding: 1.25rem 2rem 1.5rem;
+}
+
+h1,
+h2,
+h3,
+h4,
+h5,
+h6 {
+  color: var(--color-brand);
+}
+
+.page-content h1 {
+  margin: 0 0 0.75rem;
+  font-size: 1.8rem;
+  line-height: 1.15;
+}
+
+h2 {
+  margin-top: 0.25rem;
+}
+
+h3 {
+  margin: 1.25rem 0 0.5rem;
+  font-size: 1.15rem;
+}
+
+/* Homepage: landing content and its membership/training links. */
 .home-main {
   min-height: 42vh;
   padding: 1rem 2rem 3rem;
   display: flex;
   align-items: center;
 }
+
 .home-landing h1 {
   margin: 0.5rem 0 1rem;
   color: var(--color-brand-strong);
   font-size: 3rem;
   line-height: 1.12;
 }
+
 .home-landing img {
   max-width: 100%;
 }
+
 .home-landing > p {
   font-size: 1.2rem;
 }
+
 .home-actions {
   display: flex;
   flex-wrap: wrap;
   gap: 0.5rem;
   margin-top: 1rem;
 }
-.page-content {
-  padding: 1.25rem 2rem 1.5rem;
+
+.button {
+  margin-top: 0.5rem;
+  padding: 0.65rem 0.9rem;
+  background: var(--color-brand-strong);
+  font-weight: 750;
 }
-.page-content h1 {
-  margin: 0 0 0.75rem;
-  color: var(--color-brand);
-  font-size: 1.8rem;
-  line-height: 1.15;
-}
-.page-content h2 {
-  margin-top: 0.25rem;
-  color: var(--color-brand);
-}
-.page-content h3 {
-  margin: 1.25rem 0 0.5rem;
-  color: var(--color-brand);
-  font-size: 1.15rem;
-}
-.eyebrow {
-  color: var(--color-brand);
-  font-size: 0.82rem;
-  font-weight: 800;
-  text-transform: uppercase;
-}
+
+/* Race pages: event photos and embedded race videos. */
 .race-image {
   margin: 1rem 0;
 }
+
 .race-image img {
   display: block;
   width: 100%;
   height: auto;
 }
-.championship-chart {
-  display: block;
-  width: 100%;
-  height: auto;
-}
+
 .video-embed {
   position: relative;
   width: 100%;
   aspect-ratio: 16 / 9;
   margin: 1rem 0;
 }
+
 .video-embed iframe {
   position: absolute;
   inset: 0;
@@ -179,85 +227,87 @@ main {
   height: 100%;
   border: 0;
 }
-article a {
-  text-decoration: none;
-}
-article a p {
-  color: var(--color-text);
-}
 
-/* List formatting */
+/* Event lists: training, beginners, fixtures, and race-detail pages. */
 .training-page .event-list {
   width: fit-content;
-  margin: 0;
   margin-inline: auto;
-  padding: 0;
-  list-style: none;
 }
+
 .event-list {
   margin: 0;
   padding: 0;
   list-style: none;
 }
+
 .event-list li {
   display: grid;
   grid-template-columns: 8rem minmax(0, 1fr);
   gap: 0.5rem;
   padding: 0.35rem 0;
 }
+
 .three-cols li {
   grid-template-columns: 4rem minmax(0, 1fr) minmax(0, 1fr);
 }
+
 .narrow li {
   grid-template-columns: 4rem minmax(0, 1fr);
 }
+
 .event-list time {
   color: var(--color-brand-strong);
   font-weight: 700;
 }
-.enter-now,
+
 .coming-soon {
-  display: inline-block;
   padding: 0.1rem 0.4rem;
   margin-left: 0.5rem;
-  color: var(--color-text-inverse);
-  text-decoration: none;
+  background: var(--color-status-disabled);
   white-space: nowrap;
 }
-.enter-now {
-  background: var(--color-status-success);
-}
-.coming-soon {
-  background: var(--color-status-disabled);
-}
 
-/* Table formatting */
+/* Tables: club championships and race results. */
 table {
   width: 100%;
-  max-width: 100%;
   margin: 0.75rem 0;
   border-collapse: collapse;
   text-align: left;
 }
+
 .table-scroll {
   max-width: 100%;
   overflow-x: auto;
 }
+
 .table-scroll table {
   min-width: 680px;
 }
+
 th,
 td {
   padding: 0.5rem 0.65rem;
   border: 1px solid var(--color-border-table);
   vertical-align: top;
 }
+
 thead th {
   background: var(--color-brand-strong);
   color: var(--color-text-inverse);
 }
+
 tbody tr:nth-child(even) {
   background: var(--color-surface-muted);
+}
+
+/* Content sections and cards: About, Fixtures & Results, and policy/race pages. */
+section {
+  padding: 0.75rem 0;
+  border-bottom: 1px solid var(--color-border-subtle);
+}
+
+main > section:last-of-type {
+  border-bottom: 0;
 }
 
 .people-list {
@@ -265,44 +315,28 @@ tbody tr:nth-child(even) {
   grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
   gap: 1rem;
 }
-.button {
-  display: inline-block;
-  margin-top: 0.5rem;
-  padding: 0.65rem 0.9rem;
-  background: var(--color-brand-strong);
-  color: var(--color-text-inverse);
-  text-decoration: none;
-  font-weight: 750;
-}
-section {
-  padding: 0.75rem 0;
-  border-bottom: 1px solid var(--color-border-subtle);
-}
-main > section:last-of-type {
-  border-bottom: 0;
-}
-section h2,
-article h3 {
-  color: var(--color-brand);
-}
-.cards {
-  display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(230px, 1fr));
-  gap: 0.75rem;
-}
+
 article {
-  background: var(--color-surface-muted);
   padding: 1rem;
   border-top: 3px solid var(--color-brand);
+  background: var(--color-surface-muted);
 }
-footer {
+
+article a {
+  text-decoration: none;
+}
+
+article a p {
   color: var(--color-text);
-  padding: 1rem;
-  text-align: center;
-  border-top: 1px solid var(--color-border-subtle);
-  max-width: 800px;
-  margin: 0 auto 0;
 }
+
+/* Shared site footer: copyright and social link on every page. */
+footer {
+  padding: 1rem;
+  border-top: 1px solid var(--color-border-subtle);
+  text-align: center;
+}
+
 footer img {
   width: 1rem;
   height: 1rem;
@@ -311,54 +345,67 @@ footer img {
   filter: grayscale(1) brightness(1.2);
 }
 
+/* Small screens: compact navigation, page spacing, and race imagery. */
 @media (max-width: 560px) {
   header {
     display: grid;
     grid-template-columns: minmax(0, 1fr) minmax(7.5rem, 50%);
   }
+
   .masthead {
     padding: 0.5rem 1rem;
     justify-content: center;
   }
+
   .masthead span {
     display: none;
   }
+
   .brand-narrow {
     display: block;
   }
+
   .brand-wide {
     display: none;
   }
+
   .page-content {
     padding: 1rem 1rem 1.5rem;
   }
+
   .race-image img {
     width: 85%;
     max-width: 420px;
     margin-inline: auto;
   }
+
   .home-main {
     min-height: 42vh;
     padding: 2.5rem 1rem;
   }
+
   .home-landing h1 {
     font-size: 2.2rem;
   }
+
   nav ul {
-    display: flex;
     flex-direction: column;
     align-items: stretch;
   }
+
   nav {
     border-bottom: 0;
     border-left: 3px solid var(--color-brand);
   }
+
   nav li + li {
     border-top: 1px solid var(--color-brand-strong);
   }
+
   nav li + li::before {
     content: none;
   }
+
   nav li a {
     padding: 0.4rem 0.35rem;
     text-align: center;
